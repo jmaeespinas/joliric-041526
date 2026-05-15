@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy 1st Monthsary ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins', sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+  background:url('married.png') no-repeat center center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* DARK OVERLAY */
+.overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:1;
+}
+
+/* PASSWORD SCREEN */
+#loginScreen{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.88);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.login-box{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  width:300px;
+}
+
+.login-box h2{
+  margin-bottom:15px;
+}
+
+.login-box input{
+  width:100%;
+  padding:10px;
+  margin-bottom:10px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  outline:none;
+}
+
+.login-box button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4b7d;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+#error{
+  color:red;
+  font-size:12px;
+  margin-top:5px;
+}
+
+/* HEARTS */
+.hearts span{
+  position:absolute;
+  bottom:-50px;
+  color:rgba(255,255,255,0.8);
+  font-size:20px;
+  animation: floatUpHearts linear infinite;
+  z-index:2;
+}
+
+.hearts span:nth-child(1){ left:5%; animation-duration:10s; }
+.hearts span:nth-child(2){ left:15%; animation-duration:12s; }
+.hearts span:nth-child(3){ left:25%; animation-duration:9s; }
+.hearts span:nth-child(4){ left:40%; animation-duration:11s; }
+.hearts span:nth-child(5){ left:55%; animation-duration:13s; }
+.hearts span:nth-child(6){ left:70%; animation-duration:10s; }
+.hearts span:nth-child(7){ left:85%; animation-duration:12s; }
+
+@keyframes floatUpHearts{
+  0%{
+    transform:translateY(0);
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* INTRO */
+#intro{
+  position:relative;
+  z-index:10;
+  width:90%;
+  max-width:750px;
+  padding:45px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  text-align:center;
+  color:white;
+  display:none;
+}
+
+.title{
+  font-family:'Great Vibes', cursive;
+  font-size:65px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:18px;
+  margin-bottom:25px;
+  opacity:0.9;
+}
+
+.heart{
+  font-size:70px;
+  margin-bottom:20px;
+  animation:beat 1.2s infinite;
+}
+
+button{
+  padding:15px 30px;
+  border:none;
+  border-radius:50px;
+  background:white;
+  color:#ff4b7d;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+}
+
+/* AFTER CLICK */
+.container{
+  position:absolute;
+  inset:0;
+  display:none;
+  z-index:10;
+  width:100%;
+  height:100%;
+  padding:30px;
+  gap:20px;
+}
+
+/* SLIDESHOW */
+.slideshow{
+  flex:1;
+  border-radius:20px;
+  overflow:hidden;
+  background:rgba(0,0,0,0.6);
+  position:relative;
+}
+
+.slideshow img,
+.slideshow video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:none;
+  background:black;
+}
+
+.slideshow img.active,
+.slideshow video.active{
+  display:block;
+  animation:fade 2s ease;
+}
+
+/* LETTER */
+.card{
+  flex:1;
+  padding:45px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  text-align:center;
+  color:white;
+  overflow-y:auto;
+}
+
+.message{
+  margin-top:20px;
+  font-size:17px;
+  line-height:2;
+}
+
+.signature{
+  margin-top:20px;
+  font-family:'Great Vibes', cursive;
+  font-size:40px;
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+  margin-top:10px;
+  margin-bottom:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff4b7d;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.music{
+  position:absolute;
+  top:15px;
+  right:15px;
+  font-size:14px;
+  color:white;
+  opacity:0.8;
+  z-index:2;
+}
+
+@keyframes beat{
+  0%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.15);
+  }
+
+  100%{
+    transform:scale(1);
+  }
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+  .container{
+    flex-direction:column;
+    overflow:auto;
+  }
+
+  .title{
+    font-size:45px;
+  }
+
+  .card{
+    padding:25px;
+  }
+
+  .slideshow{
+    min-height:300px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="loginScreen">
+
+  <div class="login-box">
+
+    <h2>Enter Password 💖</h2>
+
+    <input type="password" id="password" placeholder="Type password...">
+
+    <button onclick="checkPassword()">Unlock</button>
+
+    <div id="error"></div>
+
+  </div>
+
+</div>
+
+<div class="overlay"></div>
+
+<!-- HEARTS -->
+<div class="hearts">
+  <span>❤️</span>
+  <span>💖</span>
+  <span>💕</span>
+  <span>💘</span>
+  <span>💞</span>
+  <span>💗</span>
+  <span>❤️</span>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="tahanan.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music">🎵 Tahanan - El Manu</div>
+
+<!-- INTRO -->
+<div id="intro">
+
+  <div class="heart">❤️</div>
+
+  <h1 class="title">Happy 1st Monthsary Love</h1>
+
+  <p class="subtitle">
+    One month down, forever to go 💖
+  </p>
+
+  <button onclick="toggleLove()">
+    Open My Love Letter 💌
+  </button>
+
+</div>
+
+<!-- AFTER CLICK -->
+<div class="container" id="container">
+
+  <!-- SLIDESHOW -->
+  <div class="slideshow">
+
+    <img src="1.png" class="active">
+
+    <video muted loop>
+      <source src="2.mp4">
+    </video>
+
+    <img src="3.png">
+
+    <video muted loop>
+      <source src="4.mp4">
+    </video>
+
+    <img src="5.png">
+
+    <video muted loop>
+      <source src="6.mp4">
+    </video>
+
+    <img src="7.png">
+
+    <img src="8.jpg">
+
+    <img src="9.png">
+
+    <video muted loop>
+      <source src="10.mp4"> 
+    </video>
+
+  </div>
+
+  <!-- LETTER -->
+  <div class="card">
+
+    <h1 class="title">My Love Letter</h1>
+
+    <button class="close-btn" onclick="toggleLove()">
+      Close My Love Letter 💌
+    </button>
+
+    <div class="message">
+
+      HAPPY 1ST MONTHSARY, LOVELOVE KO🥺❤️🫶
+      <br><br>
+
+      Una sa lahat, thank you kay God kasi pinagtagpo niya tayong dalawa🤗. Hindi ko man inaasahan na darating ka sa buhay ko, pero sobrang thankful ako kasi dumating ka at pinaramdam mo sakin kung ano yung totoong pagmamahal🥹❤️. I always pray na ingatan niya tayo, gabayan tayo, at patatagin pa lalo yung relationship natin despite the distance between us🤗
+
+      <br><br>
+
+      At syempre, thank you rin kina Rona at Leo HAHAHA. Kung hindi dahil sa kanila baka hindi tayo nagkakilala. Sila talaga yung naging tulay ng love story natin🥹🫶🏼. Nakakatawa isipin na nagsimula lang tayo sa simpleng kulitan at parang trip-trip lang noon, may pa CE-CED pa yan syang nalalaman ohh🤭 na para bang marino yan sya HAHAHAHA tapos ngayon eto na tayo—official na at nagce-celebrate na ng first monthsary🥺❤️
+      <br><br>
+
+      Sa totoo lang, hindi ko akalain na mahuhulog ako sayo nang ganito🥹. Akala ko noon makikipagbiruan lang ako sayo, tapos habang tumatagal, unti-unti kitang naging comfort, pahinga, at favorite person ko araw-araw🤗. From 4 months and 20 days na paghihintay hanggang sa naging tayo officially, masasabi kong worth it lahat kasi ikaw yung hinihintay ko🥺❤️
+      <br><br>
+
+        Alam mo love, ikaw yung una ko sa ganitong klaseng pagmamahal🥺❤️. Kahit may past relationship ako na halos 3 years, hindi yun naging ganun ka-seryoso at ka-totoo kumpara sa nararamdaman ko ngayon sayo. Doon, infatuation lang at hindi talaga buo, pero sayo ko naranasan yung totoong pagmamahal na may peace, sincerity, at lambing na hindi ko pa naramdaman dati🥺🫶. Kaya masasabi kong ikaw yung pinaka-una ko sa puso ko nang ganito ka-deep. <br><br>
+
+At alam mo love? First time ko mag-celebrate ng ganito🥹❤️. First time ko magkaroon ng taong gusto kong mahalin nang seryoso, first time ko gumawa ng mahabang message para sa isang tao (swerte yarn? HAHAHAHA), at first time ko maramdaman yung gantong klaseng saya at peace habang nagmamahal🥺🫶. At sobrang saya ko kasi ikaw yung una sa lahat ng yun.<br><br>
+
+Aminado rin ako love, dala ko pa yung mga natutunan ko sa past relationship ko—yung takot, yung pagdududa minsan, at yung overthinking🥺. Hindi rin naman kasi maiwasan yun lalo na nung nasaktan ako dati at naloko. Pero kahit ganon, pinipilit kong magtiwala sayo at hayaan kitang patunayan sakin na iba ka, at pinapatunayan mo naman araw-araw na hindi ka gaya ng past ko🥹❤️. Unti-unti akong napapanatag sayo, at mas pinipili kong manatiling kampante dahil sa effort at sincerity mo.<br><br>
+
+At love, feeling ko talaga favorite ako ni Lord kasi binigay ka niya sakin🥹❤️. Sa dami ng pinagdaanan ko, sa dami ng beses na nasaktan at napagod ako, hindi ko inexpect na darating yung taong magpaparamdam sakin ng genuine na pagmamahal at peace🥺🫶<br><br>
+
+Kaya minsan napapasabi nalang ako ng “Lord, sakin na po ba talaga to?” HAHAHAHA😭❤️ kasi parang sobra sobra yung blessing na binigay niya sakin nung dumating ka sa buhay ko. Kaya aalagaan kita at mamahalin nang tama, kasi ayokong sayangin yung taong ipinagdasal ko rin pala nang hindi ko namamalayan🥹🤍<br><br>
+
+Ang bilis ng panahon love no? Parang kailan lang nung nagsimula tayong mag-usap, magkulitan, magpuyat sa calls at chats, pero ngayon monthsary na natin🥹🫶. Kahit LDR tayo, never mo pinaramdam sakin na malayo ka. Sa bawat updates mo, sa oras mo, sa pag-aalala mo sakin, sa lambing mo, at kahit sa simpleng “kumain ka na ba?” (kainin kita? charr🤭 HAHAHAHA) sobrang saya ko na🥺❤️(sino ba namang hindi diba, ehh kakainin kana🤭 ayy HAHAHAHA)<br><br>
+
+Thank you love kasi lagi kang nandiyan para sakin. Thank you sa patience, understanding, efforts, at sa pagpili sakin araw-araw🥺🫶. Kahit minsan may misunderstandings tayo o may mga araw na hindi tayo magkaintindihan, hindi tayo sumusuko sa isa’t-isa, at mas lalo lang akong napapamahal sayo dahil dun🥹❤️<br><br>
+
+Thank you rin kasi tinitiis mo pagiging makulit ko, pagiging toyoin ko minsan, at yung pang-aaway ko na minsan trip ko lang HAHAHA. Pero kahit ganon, nandiyan ka pa rin at pinaparamdam mo sakin na mahal mo ako. Hindi mo alam kung gaano ako kasaya dahil ikaw yung kasama ko ngayon sa journey na to🥺<br><br>
+
+At syempre love, maangas talaga ako eh😎 HAHAHAHA imagine mo yun, simpleng joke lang dati tapos nakuha ko yung pinaka-gwapong boyfriend sa buong mundo🤭🫶. Ano ka ngayon sakin? Akin ka na HAHAHAHA🥺❤️<br><br>
+
+Hindi man madali yung situation natin ngayon dahil magkalayo tayo, alam kong kakayanin natin to. Kakapit lang tayo sa isa’t-isa hanggang dumating yung araw na hindi na lang tayo nasa chats at calls—kundi magkasama na talaga🥹🤗. Yung araw na mahahawakan, mayayakap, at mahahalikan na kita anytime na gusto ko🥺❤️<br><br>
+
+I miss you every single day love🥺. Hindi man kita mayakap o mahawakan ngayon, gusto kong malaman mo na totoo at sincere lahat ng nararamdaman ko para sayo❤️. Araw-araw kitang nami-miss, at araw-araw mas lalo kitang minamahal.<br><br>
+
+Alam mo love, habang tumatagal mas lalo kong naiintindihan yung meaning ng “tahanan”🥺❤️. Dati akala ko place lang siya, pero mali pala ako—kasi ikaw pala yung magiging tahanan ko. Sa simpleng presence mo, sa mga calls natin, sa boses mo, sa paraan ng pag-aalaga mo sakin, parang ang gaan ng lahat kapag ikaw yung kausap ko🥹🫶<br><br>
+
+At kahit magkalayo tayo ngayon, pakiramdam ko safe ako sayo. Parang sa dami ng pagod, problema, at overthinking ko minsan, ikaw yung pahinga ko at comfort ko🥺❤️. Ikaw yung taong gusto kong uwian habang buhay—yung tahanan na gusto kong balikan araw-araw🥹🤍 Habang pinapakinggan ko yung Tahanan, ikaw agad yung naiisip ko🥺❤️<br><br>
+
+Excited ako sa future natin love🥹❤️. Excited ako sa araw na sabay na tayong kakain (kakainin yung isa't-isa🤭HAHAHAHA), sabay matutulog (cuddle with you🤗), sabay tatawa, gagala, at gagawin yung mga simpleng bagay nang magkasama🤗🫶. Worth it lahat ng paghihintay basta ikaw yung makakasama ko sa huli🥺❤️<br><br>
+
+At gusto kong malaman mo na ikaw na yung last ko🥹❤️. Ayoko na ng iba pa kasi sayo ko nakita yung taong gusto kong makasama habang buhay. Ikaw yung gusto kong pakasalan balang araw, ikaw yung gusto kong makasama sa lahat ng achievements, problema, saya, at pagtanda🥺🫶. Hindi man natin alam kung anong mangyayari sa future, pero isa lang yung sigurado ako—ikaw yung gusto kong piliin araw-araw❤️<br><br>
+
+Love, gusto kong malaman mo na sobrang proud ako satin. Proud ako kasi despite the distance, patuloy nating pinipili ang isa’t-isa araw-araw🥹. At habang hinihintay natin yung “soon” natin, mamahalin pa rin kita nang totoo, consistent, at walang sawa🤗❤️<br><br>
+
+May our “Soon” turn into “Finally” love ko🥺🫶<br><br>
+
+HAPPY 1ST MONTHSARY ULIT, LOVELOVE KO💐❤️<br>
+Thank you kasi dumating ka sa buhay ko at ginawa mong mas masaya yung bawat araw ko🥹<br><br>
+
+I LOVE YOU SO MUCH ALWAYS AND IN ALL WAYS❤️😘
+      
+
+      <div class="signature">
+        Forever Yours ❤️
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+let opened = false;
+let unlocked = false;
+
+const correctPassword = "iloveyou"; // CHANGE PASSWORD HERE
+
+function checkPassword(){
+
+  const input = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if(input === correctPassword){
+
+    document.getElementById("loginScreen").style.display = "none";
+
+    document.getElementById("intro").style.display = "block";
+
+    unlocked = true;
+
+  } else {
+
+    error.innerText = "Wrong password 😢 try again";
+
+  }
+
+}
+
+function toggleLove(){
+
+  if(!unlocked) return;
+
+  const intro = document.getElementById("intro");
+  const container = document.getElementById("container");
+  const music = document.getElementById("bgMusic");
+
+  if(!opened){
+
+    intro.style.display = "none";
+
+    container.style.display = "flex";
+
+    music.play();
+
+    opened = true;
+
+    showSlide(index);
+
+  } else {
+
+    intro.style.display = "block";
+
+    container.style.display = "none";
+
+    music.pause();
+
+    music.currentTime = 0;
+
+    opened = false;
+
+  }
+
+}
+
+/* SLIDESHOW */
+let index = 0;
+
+const slides = document.querySelectorAll(
+  ".slideshow img, .slideshow video"
+);
+
+function showSlide(i){
+
+  slides.forEach(slide => {
+
+    slide.classList.remove("active");
+
+    if(slide.tagName === "VIDEO"){
+
+      slide.pause();
+
+      slide.currentTime = 0;
+
+    }
+
+  });
+
+  const current = slides[i];
+
+  current.classList.add("active");
+
+  let duration = 3000; // IMAGE DURATION
+
+  if(current.tagName === "VIDEO"){
+
+    current.play();
+
+    duration = 10000; // VIDEO DURATION = 10 SECONDS
+
+  }
+
+  setTimeout(() => {
+
+    if(
+      document.getElementById("container").style.display === "flex"
+    ){
+
+      index = (index + 1) % slides.length;
+
+      showSlide(index);
+
+    }
+
+  }, duration);
+
+}
+
+</script>
+
+</body>
+</html>
